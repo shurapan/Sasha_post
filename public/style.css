@@ -30,7 +30,7 @@ nav{margin-top:48px}
 nav button{display:flex;width:100%;align-items:center;font-weight:600;padding:13px;margin:5px 0;border-radius:10px;color:#455672}
 nav button:hover,.row:hover{background:#f5f8ff}
 nav [aria-current=page],nav [aria-current=page]:hover{background:#deebff;color:#164cb7}
-nav b{margin-left:auto;font-size:13px}
+nav b{margin-left:auto;padding-left:5px;font-size:13px}
 svg{flex-shrink:0}
 .brand svg,nav svg,.initial{margin-right:11px}.line strong{margin-right:6px}#all{margin-right:6px}
 nav svg,.row svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
