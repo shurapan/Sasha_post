@@ -35,6 +35,7 @@ const messages = [
 ].map(([id,box,name,title,time,intro,body]) => ({id,box,name,title,time,intro,body}))
 const icons = {
   Inbox:'M3 13 6 5h12l3 8v6H3z M3 13h5l1 3h6l1-3h5',
+  Starred:'M12 2 15 9 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 9Z',
   Sent:'M2 10 22 2l-8 20-4-8z M10 14 22 2',
   Archive:'M3 4h18v5H3z M5 9v11h14V9 M10 13h4'
 }
@@ -43,8 +44,27 @@ const unread = new Set(JSON.parse(localStorage.getItem('unread') || '[1,2,4]'))
 let folder = 'Inbox'
 let selected = null
 let onlyUnread = false
-const inFolder = m => m.box === folder
-const badge = box => messages.filter(m => m.box === box && unread.has(m.id)).length || ''
+const starred = new Set(JSON.parse(localStorage.getItem('stars') || '[]'))
+const inFolder = m => folder === 'Starred' ? starred.has(m.id) : m.box === folder
+function starControl(m) {
+  if (m.box !== 'Inbox') return ''
+  const saved = starred.has(m.id)
+  return `<button class="star" data-star="${m.id}" aria-pressed="${saved}"
+    aria-label="${saved?'Unstar':'Star'} ${m.title}">${icon('Starred')}</button>`
+}
+function toggleStar(id) {
+  if (starred.has(id)) {
+    starred.delete(id)
+    if (folder === 'Starred' && selected === id) selected = null
+  } else {
+    starred.add(id)
+    localStorage.setItem('stars', JSON.stringify([...starred]))
+  }
+  render()
+  const control = document.querySelector('[data-star="'+id+'"]')
+  if (control) control.focus()
+}
+const badge = box => box === 'Starred' ? (starred.size || '') : messages.filter(m => m.box === box && unread.has(m.id)).length || ''
 const initials = m => '<span class="initial c'+m.id%5+'">'+m.name.split(' ').map(s=>s[0]).join('')+'</span>'
 
 function drawNavigation() {
@@ -69,6 +89,7 @@ function drawList() {
           <span class="snippet">${m.intro}</span>
         </span>
       </button>
+      ${starControl(m)}
     </div>`).join('') || '<p class="empty">No messages found.</p>'
 }
 function drawReader() {
@@ -103,6 +124,8 @@ $('nav').onclick = event => {
   render()
 }
 $('#list').onclick = event => {
+  const star = event.target.closest('[data-star]')
+  if (star) return toggleStar(Number(star.dataset.star))
   const button = event.target.closest('[data-open]')
   if (!button) return
   selected = Number(button.dataset.open)

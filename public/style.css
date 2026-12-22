@@ -86,3 +86,7 @@ article p{margin-bottom:20px;line-height:1.7;color:#40526c;font-size:16px}
  article{display:none}article.open{display:block;position:absolute;top:0;left:0;width:100%;height:100%;background:white;padding:20px}
  #back{display:block;margin-bottom:18px;color:var(--blue)}
 }
+.star{position:absolute;right:12px;bottom:10px;width:36px;height:36px;border-radius:50%;color:#657490;display:grid;place-items:center}
+.star:hover{background:#ffefc6;color:#915700}
+.star[aria-pressed=true] svg{fill:#ffc43d;stroke:#a16600}
+.row .snippet,.row .subject{padding-right:36px}
